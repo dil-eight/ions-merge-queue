@@ -1,0 +1,9 @@
+name: Probe m03
+on:
+  merge_group: {branches: [main]}
+permissions: {}
+jobs:
+  ran:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "probe m03 ran"

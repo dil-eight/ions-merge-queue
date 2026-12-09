@@ -1,0 +1,16 @@
+# The check the merge queue waits for, and what a merge_group run gets.
+name: Check
+on:
+  pull_request:
+  merge_group:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "=> event=${{ github.event_name }} action=${{ github.event.action }} ref=${{ github.ref }} ref_name=${{ github.ref_name }} ref_type=${{ github.ref_type }}"
+          echo "=> head_ref=${{ github.head_ref }} base_ref=${{ github.base_ref }} sha=${{ github.sha }} workflow_ref=${{ github.workflow_ref }}"
+          echo "payload: $PAYLOAD"
+        env:
+          PAYLOAD: ${{ toJSON(github.event) }}
